@@ -1,12 +1,12 @@
 #include <iostream>
-#include <ctime>
+#include <chrono>
 using namespace std;
 
 const int N = 10000000;
 bool is_prime[N + 1];          // обычный массив (объявлен вне main, потому что он большой)
 
 int main() {
-    clock_t start = clock();   // засекли время
+    auto start = chrono::steady_clock::now();   // засекли время
 
     for (int i = 0; i <= N; i++)
         is_prime[i] = true;    // сначала все числа "простые"
@@ -24,8 +24,8 @@ int main() {
     for (int i = 0; i <= N; i++)
         if (is_prime[i]) count++;
 
-    clock_t end = clock();     // время закончилось
-    double ms = (double)(end - start) / CLOCKS_PER_SEC * 1000;
+    auto end = chrono::steady_clock::now();     // время закончилось
+    double ms = chrono::duration<double, milli>(end - start).count();
 
     cout << "Prime numbers: " << count << endl;
     cout << "Time: " << ms << " ms" << endl;

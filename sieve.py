@@ -2,7 +2,7 @@ import time
 
 N = 10000000
 
-start = time.time()
+start = time.perf_counter()
 
 is_prime = [True] * (N + 1)
 is_prime[0] = False
@@ -22,7 +22,7 @@ for k in range(N + 1):
     if is_prime[k]:
         count = count + 1
 
-end = time.time()
+end = time.perf_counter()
 ms = (end - start) * 1000
 
 print("Prime numbers:", count)
